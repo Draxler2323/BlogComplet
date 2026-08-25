@@ -12,8 +12,9 @@ const storage = multer.diskStorage({
 const upload = multer ({storage: storage});
 router
 .get('/' ,postController.getAllPoste)
-.get('/postcategorie/:id' ,postController.getPosteCategorie)
+.get('/postcategorie/:slug' ,postController.getPosteCategorie)
 .get('/recentposte' ,postController.getRecentPoste)
+.get('/image' ,postController.getImagePoste)
 .get('/admin/' ,postController.getAllPosteAdmin)
  .get('/:slug' ,postController.getPosteById)
  .post('/add', upload.single("image"), postController.createPoste)

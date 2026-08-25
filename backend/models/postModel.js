@@ -1,6 +1,6 @@
 const db= require("../config/Database");
 
-exports.getPosteCategorie= function(id,callback) {
+exports.getPosteCategorie= function(slug,callback) {
     db.query('select \
         categorie.cat_nom,\
         poste.titre,\
@@ -9,10 +9,13 @@ exports.getPosteCategorie= function(id,callback) {
         poste.id,\
         poste.image\
         from  categorie,poste \
-    where categorie.id=poste.cat_id  AND poste.cat_id=? order by poste.id desc',  [id],callback)
+    where categorie.id=poste.cat_id  AND categorie.slug=? order by poste.id desc',  [slug],callback)
 };
 exports.getAllPoste=function(data,limit,callback){
     db.query(data,limit,callback) 
+}
+exports.getImagePoste=function(data,callback){
+    db.query('SELECT * FROM poste order by poste.id desc limit 3', data,callback) 
 }
 exports.getRecentPoste=function(callback){
     db.query("select * from poste  order by poste.date_poste desc LIMIT 3",callback) 

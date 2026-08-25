@@ -22,14 +22,14 @@ const Sidebar = () => {
             .then(response => {
                 setData(response.data)
                 
-                console.log(response.data)
+                // console.log(response.data)
             })
  
         axios.get(`http://localhost:8080/poste/recentposte`)
             .then(resp=> {
                 setRow(resp.data.row)
                 
-                console.log(resp.data.row)
+                // console.log(resp.data.row)
             })
     },[row,data])
 
@@ -51,7 +51,8 @@ const Sidebar = () => {
 
                                         <li key={index}>
                                              
-                                            <Link  onClick={() => {window.location.href=`/cat/${cat.id}`}}>{cat.cat_nom}</Link>
+                                            <Link  onClick={() => {window.location.href=`/cat/${cat.slug}`}}>{cat.cat_nom} </Link>
+                                            
                                             </li>
 
                                     ))
@@ -66,7 +67,7 @@ const Sidebar = () => {
                             {
                                      row?.map((item, index) => (
                                          <Link  key={index} 
-                                         onClick={() => {window.location.href=`/recent/${item.id}`}}   className="blog__sidebar__recent__item">
+                                         onClick={() => {window.location.href=`/recent/${item.slug}`}}   className="blog__sidebar__recent__item">
                                     <div className="blog__sidebar__recent__item__pic">
                                         <img style={{ width:'80px'}} src={`http://localhost:8080/images/${item.image}`} alt=""/>
                                     </div>

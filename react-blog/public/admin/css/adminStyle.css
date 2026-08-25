@@ -1,0 +1,19 @@
+.bg-light {
+    background-color: #FFA1AD !important;
+    
+}
+.navbar-light .navbar-brand {
+    color: #fff;
+}
+
+.navbar-light:hover{
+    color: rgb(26, 112, 93);
+}
+
+#page-content-wrapper {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.42857143;
+    color: #333;
+    background-color: #f0e8e8;
+}

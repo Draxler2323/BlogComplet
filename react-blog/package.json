@@ -1,5 +1,6 @@
 {
   "name": "react-blog",
+  "homepage": "https://azedsalumu.paxed-burundi.org/",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -10,14 +11,18 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@ckeditor/ckeditor5-react": "^11.2.0",
     "@rollup/plugin-inject": "^5.0.5",
     "axios": "^1.15.2",
+    "bootstrap": "^3.3.0",
+    "ckeditor5": "^48.3.0",
     "moment": "^2.30.1",
     "react": "^19.2.5",
+    "react-bootstrap": "^0.33.1",
     "react-dom": "^19.2.5",
     "react-hot-toast": "^2.6.0",
-    "react-owl-carousel": "^2.3.3",
-    "react-router-dom": "^7.14.2"
+    "react-router-dom": "^7.14.2",
+    "react-shadow": "^20.6.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

@@ -1,15 +1,13 @@
-import { defineConfig } from 'vite'
-// import react from '@vitejs/plugin-react-swc'
-import react from '@vitejs/plugin-react'
-// import inject from '@rollup/plugin-inject';
-// https://vite.dev/config/
+import { defineConfig } from 'vite' 
+import react from '@vitejs/plugin-react' 
 export default defineConfig({
-  plugins: [react(),
-    // inject({
-    //   $: 'jquery',
-    //   jQuery: 'jquery',
-    //   'window.jQuery': 'jquery',
-    // }),
-
-  ],
+  plugins: [react()],
+  css: {
+    lightningcss: {
+      // This tells LightningCSS to allow the old IE star hack syntax
+      options: {
+        errorRecovery: false
+      }
+    }
+  }
 })

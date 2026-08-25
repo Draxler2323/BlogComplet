@@ -1,0 +1,16 @@
+.carousel-item {
+    position: relative;
+    width: 100%;
+    height: 500px; /* Set fixed height for your carousel */
+    
+    border-radius: 8px;
+    overflow: hidden; /* Ensures nothing spills out */
+  }
+  
+  .carousel-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* Resizes image to fit without distortion */
+    /* object-fit: cover;  Use this if you want to stretch/crop to fill the entire area */
+    
+  }

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import axios from 'axios'
 import {Link } from 'react-router-dom';
+import Paginate from  '../pages/Paginate'
 const Item = () => {
     const [data, setData] = useState([]) 
     const [page, setPage] = useState(1)
@@ -47,12 +48,17 @@ const Item = () => {
                
                       
                         <div className="col-lg-12">
-                            <div className="product__pagination blog__pagination">
-                                <a href="#">1</a>
+                            {/* <div className="product__pagination blog__pagination"> */}
+                            <Paginate 
+                        currentPage={page}
+                        totalPages={totalPage}
+                        onPageChange={(newPage)=>setPage(newPage)}
+                        />
+                                {/* <a href="#">1</a>
                                 <a href="#">2</a>
                                 <a href="#">3</a>
-                                <a href="#"><i className="fa fa-long-arrow-right"></i></a>
-                            </div>
+                                <a href="#"><i className="fa fa-long-arrow-right"></i></a> */}
+                            {/* </div> */}
                         </div>
                     </div>
                 </div>

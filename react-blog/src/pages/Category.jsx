@@ -5,9 +5,9 @@ import Sidebar from '../components/Sidebar'
 const Category = () => { 
     const [data, setData] = useState([]) 
   
-    const {id}=useParams();
+    const {slug}=useParams();
     useEffect(() => {
-        axios.get(`http://localhost:8080/poste/postcategorie/${id}`)
+        axios.get(`http://localhost:8080/poste/postcategorie/${slug}`)
             .then(response => {
                 setData(response.data)
                 

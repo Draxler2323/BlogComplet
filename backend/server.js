@@ -15,14 +15,21 @@ const contRoute=require('./routers/routeContact')
 const aboutRoute=require('./routers/routeAbout')
 const newsRoute=require('./routers/routeNewsletter')
 app.use(express.static("public"));
-const corsOption={
-    //1. specify the exact origin
-    //origin : http://localhost:8080
-    origin:true,
-    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
-    allowedHeaders: ['Content-type', 'Authorization'],
-    credentials:true,
-}
+
+const corsOptions = {
+    origin: ['http://localhost:5173', 'https://azedsalumu.paxed-burundi.org/'], // Vos URLs de dev et de prod
+    optionsSuccessStatus: 200 
+  };
+  
+  app.use(cors(corsOptions));
+// const corsOption={
+//     //1. specify the exact origin
+//     //origin : http://localhost:8080
+//     origin:true,
+//     methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+//     allowedHeaders: ['Content-type', 'Authorization'],
+//     credentials:true,
+// }
 app.use(cookieParser());
 app.use(session({
     secret: 'Keybord cat',
@@ -33,7 +40,7 @@ app.use(session({
     }
 }))
 
-app.use(cors(corsOption))
+ 
 app.use(bodyParser.urlencoded({extended: true }))
 app.use(bodyParser.json())
 app.use('/categorie', catRoute)

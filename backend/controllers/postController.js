@@ -2,7 +2,7 @@ const db = require('../config/Database');
 const modelpost=require('../models/postModel')
 
 exports.getPosteCategorie =function (req, res) {
-    modelpost.getPosteCategorie(req.params.id,(err, data)=> {
+    modelpost.getPosteCategorie(req.params.slug,(err, data)=> {
         if (err) throw err;
         res.json(data)
     });
@@ -90,6 +90,14 @@ exports.getRecentPoste =function (req, res) {
     modelpost.getRecentPoste((err,dataResult)=>{
         if (err) throw err;
         res.json({row:dataResult})
+    }) 
+
+};
+exports.getImagePoste =function (req, res) { 
+   
+    modelpost.getImagePoste((err,dataResult)=>{
+        if (err) throw err;
+        res.json({'data':dataResult})
     }) 
 
 };
